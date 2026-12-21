@@ -1,0 +1,369 @@
+/* ============================================================
+   people-modal.css —— 人脉 8 个弹窗的视觉层（前缀 ppm）
+   设计基线：docs/design/人脉-视觉/弹窗-0{1,2,3}-*.html
+   只负责外观；取值与保存逻辑仍在 people.js，结构类名一一对应。
+   底色与文字一律走 --nx-* 变量，夜间自动跟随；只有 .nx-modal
+   自己的硬编码底色需要在这里接管。
+   ============================================================ */
+
+/* 弹窗容器：底色跟随主题；宽版用于「人脉管理」 */
+.mask:has(.ppm) .modal {
+  background: var(--nx-paper);
+  color: var(--nx-ink);
+  /* 人物表单字段多，860px 会把底部操作条裁在滚动区外；放宽到 96vh/1000px */
+  max-height: min(96vh, 1000px);
+}
+.mask:has(.ppm-wide) .modal { width: min(620px, calc(100vw - 32px)); }
+
+.ppm { display: block; }
+
+/* ---------- 头部 ---------- */
+.ppm-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--nx-faint);
+}
+.nx-modal .ppm h2 {
+  margin: 0 0 5px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--nx-ink);
+}
+.ppm h2 .who { color: var(--nx-coral-deep); }
+.ppm-lead {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--nx-muted);
+}
+.ppm-lead b { font-weight: 700; color: var(--nx-ink-soft); }
+
+/* ---------- 分组 ---------- */
+.ppm-sec { margin-bottom: 12px; }
+.ppm-sec-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.nx-modal .ppm-sec-h h3 {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--nx-ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ppm-sec-h h3::before {
+  content: "";
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--nx-coral);
+}
+.ppm-sec-h em { font-style: normal; font-size: 10.5px; color: var(--nx-faint); }
+
+/* ---------- 字段 ---------- */
+.ppm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.ppm-grid.one { grid-template-columns: 1fr; }
+.ppm-fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ppm-fld.full { grid-column: 1 / -1; }
+.ppm-fld > span { font-size: 11px; line-height: 14px; color: var(--nx-muted); }
+.ppm-fld > span em { font-style: normal; color: var(--nx-faint); }
+
+.ppm-inp {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--nx-line);
+  border-radius: 12px;
+  background: #fefcf7;
+  color: var(--nx-ink);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: 0;
+}
+.ppm-inp:focus {
+  border-color: rgba(213, 87, 68, .45);
+  box-shadow: 0 0 0 3px rgba(238, 106, 85, .10);
+}
+textarea.ppm-inp {
+  height: auto;
+  min-height: 62px;
+  padding: 9px 12px;
+  line-height: 19px;
+  resize: vertical;
+}
+/* 原生下拉：去掉系统外观，换成同款胶囊边与自绘箭头 */
+select.ppm-inp {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e786d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+.ppm-inp.pre {
+  background: var(--nx-paper-2);
+  color: var(--nx-muted);
+}
+.ppm-row { display: flex; gap: 8px; }
+.ppm-row > * { flex: 1; min-width: 0; }
+
+/* ---------- 胶囊（替代下拉的多选一） ---------- */
+.ppm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ppm-chip {
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid var(--nx-line);
+  border-radius: 999px;
+  background: #fefcf7;
+  color: var(--nx-ink-soft);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .16s, border-color .16s, color .16s;
+}
+.ppm-chip:hover { border-color: rgba(213, 87, 68, .30); }
+.ppm-chip.on {
+  background: var(--nx-peach);
+  border-color: rgba(213, 87, 68, .28);
+  color: var(--nx-coral-deep);
+  font-weight: 700;
+}
+
+/* ---------- 人物预览头 ---------- */
+.ppm-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--nx-line);
+  border-radius: 16px;
+  background: var(--nx-paper-2);
+}
+.ppm-who-av {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--rcbg, var(--nx-peach));
+  color: var(--rc, var(--nx-coral-deep));
+  font-size: 17px;
+  font-weight: 800;
+}
+.ppm-who-txt { min-width: 0; }
+.ppm-who-txt b { display: block; font-size: 14px; font-weight: 700; color: var(--nx-ink); }
+.ppm-who-txt small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--nx-muted); }
+.ppm-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ppm-tags span {
+  font-size: 10px;
+  line-height: 15px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--nx-paper);
+  border: 1px solid var(--nx-line-soft);
+  color: var(--nx-faint);
+}
+
+/* ---------- 开关行 ---------- */
+.ppm-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--nx-line);
+}
+.ppm-switch-row:last-child { border-bottom: 0; }
+.ppm-switch-row.off { opacity: .45; }
+.ppm-switch-txt { flex: 1; min-width: 0; }
+.ppm-switch-txt b { display: block; font-size: 12.5px; font-weight: 700; color: var(--nx-ink); }
+.ppm-switch-txt small { display: block; margin-top: 2px; font-size: 11px; line-height: 17px; color: var(--nx-muted); }
+.ppm-switch {
+  width: 40px;
+  height: 23px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--nx-line);
+  position: relative;
+  cursor: pointer;
+  transition: background .18s;
+}
+.ppm-switch::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
+  transition: left .18s;
+}
+.ppm-switch.on { background: var(--nx-coral); }
+.ppm-switch.on::after { left: 19.5px; }
+.ppm-switch:disabled { cursor: default; }
+
+/* 提醒设置用的是真 checkbox，视觉交给紧跟其后的 .ppm-switch；
+   input 自己是替换元素，::after 不生效，所以只做隐藏。 */
+.ppm-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.ppm-switch-input:checked + .ppm-switch { background: var(--nx-coral); }
+.ppm-switch-input:checked + .ppm-switch::after { left: 19.5px; }
+.ppm-switch-row:has(.ppm-switch-input:disabled) { opacity: .45; }
+
+/* ---------- 统计格 ---------- */
+.ppm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ppm-stat {
+  padding: 11px 12px;
+  border: 1px solid var(--nx-line);
+  border-radius: 14px;
+  background: var(--nx-paper-2);
+}
+.ppm-stat b {
+  display: block;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--nx-ink);
+}
+.ppm-stat small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--nx-muted); }
+.ppm-stat.warn b { color: #a9641f; }
+.ppm-stat.danger b { color: #b4483a; }
+
+/* ---------- 名单行 ---------- */
+.ppm-list { display: flex; flex-direction: column; }
+.ppm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--nx-line);
+}
+.ppm-row:last-child { border-bottom: 0; }
+.ppm-row-av {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--rcbg, var(--nx-peach));
+  color: var(--rc, var(--nx-coral-deep));
+  font-size: 12px;
+  font-weight: 800;
+}
+.ppm-row-txt { flex: 1; min-width: 0; }
+.ppm-row-txt b { display: block; font-size: 12.5px; font-weight: 700; color: var(--nx-ink); }
+.ppm-row-txt small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--nx-muted); }
+
+/* ---------- 底栏与按钮 ---------- */
+.ppm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--nx-line);
+}
+.ppm-hint { font-size: 11px; line-height: 16px; color: var(--nx-faint); }
+.ppm-acts { display: flex; gap: 8px; flex: none; }
+.nx-modal .ppm-btn {
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--nx-line);
+  border-radius: 999px;
+  background: var(--nx-paper);
+  color: var(--nx-ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nx-modal .ppm-btn.ghost { background: transparent; color: var(--nx-ink-soft); }
+.nx-modal .ppm-btn.primary {
+  background: var(--nx-coral);
+  border-color: var(--nx-coral);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(213, 87, 68, .20);
+}
+.nx-modal .ppm-btn.danger { color: var(--nx-coral-deep); border-color: rgba(213, 87, 68, .35); }
+.ppm-btn.sm { height: 30px; padding: 0 13px; font-size: 11.5px; }
+
+/* ---------- 说明块 ---------- */
+.ppm-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--nx-paper-2);
+  border: 1px solid var(--nx-line-soft);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--nx-muted);
+}
+.ppm-note b { color: var(--nx-ink-soft); font-weight: 700; }
+
+/* ---------- 农历行 ---------- */
+.ppm-lunar { display: flex; gap: 8px; align-items: center; }
+.ppm-lunar .ppm-inp { flex: 1; min-width: 0; }
+.ppm-leap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--nx-muted);
+  white-space: nowrap;
+  flex: none;
+}
+.ppm-preview { font-size: 11px; line-height: 16px; color: var(--nx-faint); }
+
+/* ---------- 夜间 ---------- */
+body[data-app-mode="night"] .ppm-inp,
+body[data-app-mode="night"] .ppm-chip { background: #20232c; }
+body[data-app-mode="night"] .ppm-inp { color: var(--nx-ink); }
+body[data-app-mode="night"] .ppm-chip { color: var(--nx-ink-soft); }
+body[data-app-mode="night"] .ppm-chip.on {
+  background: #3a2a24;
+  border-color: rgba(238, 106, 85, .30);
+  color: #f0a58f;
+}
+body[data-app-mode="night"] .ppm-stat.warn b { color: #e5a468; }
+body[data-app-mode="night"] .ppm-stat.danger b { color: #ef8a76; }
+body[data-app-mode="night"] .nx-modal .ppm-btn.primary { color: #fff; }
+body[data-app-mode="night"] .ppm-switch::after { background: #e8eaf1; }
+
+/* ---------- 窄窗 ---------- */
+@media (max-width: 560px) {
+  .ppm-grid { grid-template-columns: 1fr; }
+  .ppm-stats { grid-template-columns: 1fr 1fr; }
+  .ppm-foot { flex-direction: column; align-items: stretch; }
+  .ppm-acts { justify-content: flex-end; }
+}

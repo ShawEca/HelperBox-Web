@@ -1,0 +1,61 @@
+/* Moonlight: shared night views. Artwork windows use the original 1586 x 992 design sheets. */
+body[data-app-mode="night"] {
+  & .hb-me-data h2 {color:#f2f4ff!important}
+  --dusk-card:linear-gradient(125deg,#24294a,#161a31 85%);
+  --dusk-edge:#8996ea55;
+  & :is(#hb-me-night .hn-sec,#view-review .nx-panel,#view-review .rv-goal,#view-people .pp-card,#view-people .pp-panel,.nx-night-verdict,.nx-night-card) {
+    background:var(--dusk-card);
+    border:1px solid var(--dusk-edge);
+    border-radius:18px;
+  }
+  & :is(.hn-sec:first-child,.nx-review-hero,.nx-night-verdict,.modal:has(#jd-close-note,#nx-close-note)) {position:relative;isolation:isolate}
+  & :is(.hn-sec:first-child,.nx-review-hero,.nx-night-verdict,.modal:has(#jd-close-note,#nx-close-note))::before {
+    content:"";position:absolute;pointer-events:none;z-index:-1;
+    mask-image:radial-gradient(ellipse closest-side,#000 73%,transparent);
+  }
+  & #hb-me-night .hn-sec:first-child::before {
+    width:min(42%,478px);aspect-ratio:500/278;right:1%;bottom:0;
+    background:url(dusk-0.png) 94.4% 45.66% / 317.2% auto no-repeat;
+  }
+  & .nx-review-hero {background:linear-gradient(115deg,#15193a,#252e61,#12162d)!important;border:1px solid var(--dusk-edge)}
+  & .nx-review-hero::before {
+    width:min(45%,580px);aspect-ratio:600/251;left:58%;top:50%;transform:translate(-50%,-50%);
+    background:url(dusk-1.png) 70% 23.75% / 264.333% auto no-repeat;
+  }
+  & .nx-review-ring {background:conic-gradient(#b6a7ff calc(var(--p,0)*1%),#444c77 0)!important}
+  & .nx-review-ring::after {background:#151932}
+  & .nx-review-ring span {color:#d3d9ff;font-size:11px}
+  & .rv-goal-track {background:#454c71}
+  & .rv-goal-top b, & .rv-goal-line span {font-size:11px}
+  & .nx-night-verdict {min-height:82px}
+  & .nx-night-verdict::before {
+    width:min(31%,320px);aspect-ratio:375/120;left:76%;bottom:0;transform:translateX(-50%);
+    background:url(dusk-4.png) 83% 72.36% / 422.933% auto no-repeat;
+  }
+  & #pp-list-box .pp-blank-glyph {
+    display:block;width:min(100%,380px);height:auto;aspect-ratio:460/230;margin:0 auto;
+    font-size:0;box-shadow:none;border:0;border-radius:0;
+    background:url(dusk-3.png) 45% 42.52% / 344.783% auto no-repeat;
+    mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent);
+  }
+  & .mask .modal:has(#jd-close-note,#nx-close-note) {background:#1c2036;color:#f4f5ff;border:1px solid #8896dc70}
+  & .mask .modal:has(#jd-close-note,#nx-close-note) {
+    width:min(550px,94vw);max-width:94vw;border-radius:24px;padding:26px;
+    background:linear-gradient(135deg,#292e53,#161935);
+    box-shadow:0 22px 64px #050616aa,inset 0 1px 6px #b5adff24;
+    &::before {
+      width:40%;aspect-ratio:288/168;right:0;top:0;
+      background:url(dusk-2.png) 65.7% 36.8% / 550.694% auto no-repeat;
+    }
+    & h2 {font-size:27px;margin:8px 0 12px;color:#fafaff}
+    & .sub {color:#d4d8ee;max-width:66%;line-height:1.6;min-height:40px}
+    & textarea {background:#12152c;color:#fff;border:1px solid #9892dd;border-radius:14px;min-height:100px;padding:14px}
+    & textarea::placeholder {color:#aeb5cd}
+    & .modal-actions button:last-child {background:linear-gradient(#ff926e,#dc5948);color:white}
+  }
+}
+@media(max-width:1150px){
+  body[data-app-mode="night"] :is(#hb-me-night .hn-sec:first-child,.nx-review-hero,.nx-night-verdict)::before {opacity:.22}
+}
+
+

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮手库 · Q版生活工具箱</title>
+<link rel="stylesheet" href="css/q.css?v=58">
+<link rel="stylesheet" href="css/nutrition.css?v=57">
+<link rel="stylesheet" href="css/shell-v10.css?v=56">
+<link rel="stylesheet" href="css/layout-v11.css?v=56">
+<link rel="stylesheet" href="css/tactile-v11.css?v=60">
+<link rel="stylesheet" href="css/baseline-v13.css?v=62">
+<link rel="stylesheet" href="css/v14.css?v=57">
+<link rel="stylesheet" href="css/night.css?v=29">
+<link rel="stylesheet" href="css/people.css?v=33">
+<link rel="stylesheet" href="css/people-modal.css?v=2">
+<link rel="stylesheet" href="css/dawn.css">
+<link rel="stylesheet" href="css/dawn-profile.css">
+<link rel="stylesheet" href="css/dawn-tools.css">
+<link rel="stylesheet" href="css/dawn-focus.css">
+<link rel="stylesheet" href="css/dawn-health.css">
+<link rel="stylesheet" href="css/dawn-life.css">
+  <link rel="stylesheet" href="css/dawn-people.css">
+  <link rel="stylesheet" href="css/moonlight.css">
+  <link rel="stylesheet" href="css/moon-sleep.css">
+  <link rel="stylesheet" href="css/dusk.css">
+</head>
+<body class="hb-auth-locked nx-body">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="sleep-coral" x2="0%" y2="100%"><stop stop-color="#ff907b"/><stop offset="1" stop-color="#a65155"/></linearGradient><linearGradient id="sleep-blue" x2="0%" y2="100%"><stop stop-color="#a6abff"/><stop offset="1" stop-color="#6266b7"/></linearGradient></defs></svg>
+
+<!-- V11.6 触感开场：可点击跳过，不依赖动画库 -->
+<div class="hb-touch-intro" id="hb-touch-intro" role="presentation" aria-label="帮手库正在打开，轻触跳过">
+  <div class="hb-touch-stage">
+    <div class="hb-touch-orbit">
+      <div class="hb-touch-pet" aria-hidden="true">
+        <span class="hb-touch-ear l"></span><span class="hb-touch-ear r"></span>
+        <span class="hb-touch-eye l"></span><span class="hb-touch-eye r"></span>
+        <span class="hb-touch-cheek l"></span><span class="hb-touch-cheek r"></span>
+        <span class="hb-touch-mouth"></span><span class="hb-touch-paw"></span>
+      </div>
+    </div>
+    <div class="hb-touch-wordmark">
+      <small>LIFE TOOLBOX</small>
+      <b>帮手库</b>
+      <p>摸一摸，生活就有了形状。</p>
+    </div>
+  </div>
+  <div class="hb-touch-progress"><i></i></div>
+  <div class="hb-touch-hint">轻触任意位置跳过</div>
+</div>
+
+<div id="hb-auth-gate" hidden></div>
+
+<div class="nx-shell">
+
+  <aside class="nx-side" id="hb-sidebar">
+    <a href="#home" class="nx-logo" id="hb-logo-home" aria-label="回到首页">
+      <span class="nx-logo-mark">帮</span>
+      <span class="nx-logo-text"><b>帮手库</b><small>LIFE TOOLBOX</small></span>
+    </a>
+
+    <div class="nx-nav-group">
+      <div class="nx-nav-title">工作区</div>
+      <nav class="topnav nx-nav">
+        <button class="tn" data-view="home" id="hb-nav-home"><span class="nx-ico">⌂</span><span>首页</span></button>
+        <button class="tn" data-view="tools" id="hb-nav-tools"><span class="nx-ico">▦</span><span>工具箱</span></button>
+        <button class="tn" data-view="people" id="hb-nav-people"><span class="nx-ico">♧</span><span>人物</span></button>
+        <button class="tn" data-view="review"><span class="nx-ico">◔</span><span>回顾</span></button>
+        <button class="tn" data-view="me"><span class="nx-ico">◍</span><span>我的</span></button>
+      </nav>
+    </div>
+
+    <div class="nx-daycard">
+      <button class="ledger-chip" id="ledger-chip" type="button" title="数据节奏"></button>
+      <span class="nx-day-sub">本地保存 · 不上传 · V14</span>
+    </div>
+
+    <div class="nx-boards">
+      <div class="nx-nav-title">生活板块</div>
+      <div class="tabs nx-board-grid" id="tabs"></div>
+    </div>
+
+    <div class="nx-side-foot">
+      <b>同一本账 · 本地保存</b>
+      <p>工具、对象和事件都留在这台电脑；每个数据都从当前档案实时算出。</p>
+    </div>
+  </aside>
+
+  <div class="hb-side-backdrop" id="hb-side-backdrop"></div>
+
+  <div class="nx-main">
+    <header class="nx-topbar">
+      <button class="nx-menu" id="hb-menu" type="button" aria-label="打开导航">☰</button>
+      <div class="nx-crumb"><span>帮手库</span><b id="hb-page-title">首页</b></div>
+      <form class="hb-search-form nx-search" id="hb-search-form" role="search">
+        <span>⌕</span><input id="hb-search" type="search" autocomplete="off" placeholder="搜索工具，例如：喝水、待办、睡眠"><button type="submit">搜索</button>
+      </form>
+      <div class="nx-actions">
+        <button class="nx-mode" id="hb-mode" type="button" data-app-mode="day" title="切换模式">
+          <span class="nx-mode-dot" aria-hidden="true"></span><b>普通</b>
+        </button>
+        <div class="hb-clock nx-clock" id="hb-clock" role="timer" aria-label="当前本地时间" title="当前本地时间"></div>
+        <button class="nx-iconbtn" id="hb-guide" type="button" title="打开使用指南"><span>?</span><b>指南</b></button>
+        <button class="nx-iconbtn" id="hb-notify" type="button" title="今日提醒">🔔</button>
+        <button class="nx-user" id="user-chip" type="button" title="个人档案">
+          <span class="hb-user-avatar nx-user-avatar" id="hb-user-avatar">🦊</span>
+          <span class="hb-user-meta nx-user-meta"><b id="hb-user-name">小伙伴</b><small id="hb-user-sub">本地档案</small></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content nx-content">
+
+  <div class="banner" id="storage-banner">
+    当前浏览器不允许本地保存，数据只在本次打开期间有效。建议用 Chrome / Edge 打开。
+  </div>
+
+  <!-- 从板块点进某一类时，这条告诉你现在在哪、怎么回去 -->
+  <div class="crumb" id="crumb" hidden>
+    <button class="crumb-back" id="crumb-back">← 板块</button>
+    <span class="crumb-text" id="crumb-text"></span>
+  </div>
+
+  <!-- 首页：新版总入口 -->
+  <section class="view active" id="view-home">
+    <div id="hb-home"></div>
+  </section>
+
+  <!-- 今夜：熬夜模式的首页。和首页并列，不是同一个页面换配色。
+       P1 只留容器与占位，P2 换成时段条 + 时间轴 + 四张卡。 -->
+  <section class="view" id="view-tonight">
+    <div class="tonight-shell">
+      <div class="tonight-empty">
+        <h2>今夜</h2>
+        <p>这里会是一条从 22:00 到次日 07:00 的时间轴，加上清醒度、咖啡截止、补觉计划和睡眠债四张卡。</p>
+        <p>现在只是骨架：切换、主题和日切口径已经接通，卡片在下一批补上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工具箱：全部工具的统一目录 -->
+  <section class="view" id="view-tools">
+    <div id="hb-tools"></div>
+  </section>
+
+  <!-- 过夜板块的二级页已移除：四张卡直接进入下面的实际页面，不再经过中转页。 -->
+
+  <!-- 入睡三段：过夜板块第一个有独立界面的工具页，从「清醒度 / 补觉」那几张卡直接进来。
+       四个时刻 → 在床 / 实睡 / 效率 / 睡眠中点，图由 js/modes/night/sleeplog.js 画。 -->
+  <section class="view" id="view-sleeplog"></section>
+
+  <!-- 夜宵：过夜板块第二个有独立界面的工具页，从工具箱「过夜」板块直接进来。
+       这一夜吃了什么 → 带咖啡因的几笔叠成衰减曲线，图由 js/modes/night/feed.js 画。 -->
+  <section class="view" id="view-feed"></section>
+
+  <!-- 睡眠账：过夜板块第三个有独立界面的工具页，从「睡眠账」那张卡直接进来。
+       这一页不录时长（那是入睡三段的活），只把逐夜时长滚成账：
+       逐夜账本条形图 + 两种口径 + 次日代价，图由 js/modes/night/debt.js 画。 -->
+  <section class="view" id="view-debt"></section>
+
+  <!-- 补觉：过夜板块第四个有独立界面的工具页，从「补觉」那张卡直接进来。
+       现在该不该躺、躺多久、醒来和计划差多少；三个候选与天亮对撞的画在图里，
+       图由 js/modes/night/nap.js 画。补觉不进睡眠账，这一页是它唯一的展示处。 -->
+  <section class="view" id="view-nap"></section>
+
+  <!-- 清醒度：过夜板块第五个有独立界面的工具页，从「清醒度」那张卡直接进来。
+       节律模型算一条曲线、你自己记一条 1–5，两条并排不合并；咖啡因压成图下一条细带。
+       曲线由 js/modes/night/alertness.js 画，算式全走 App.Models.circadian。 -->
+  <section class="view" id="view-alert"></section>
+
+  <!-- 今夜判断：第六个独立工具页。结论只读统一模型，明天安排写同一本账。 -->
+  <section class="view" id="view-judge"></section>
+
+  <!-- 板块页：一页一个生活板块，四种形态混排 -->
+  <section class="view" id="view-board">
+    <div id="bd-body"></div>
+  </section>
+
+  <!-- 计时类：市面番茄钟的排版逻辑
+       中央大圆环是唯一视觉中心；模式用分段控件；当前任务名贴着计时器；
+       只留一个主按钮（开始/暂停），重置和设置退成小字；
+       今日番茄数用点阵放在最下面。 -->
+  <section class="view" id="view-pomodoro">
+    <div class="hb-workspace-head" data-workspace="1"></div>
+    <div class="nx-pomo">
+
+      <!-- 左栏：模式分段 + 当前任务 + 今日清单 -->
+      <aside class="nx-pomo-left">
+        <div class="nx-pomo-pick">
+          <div class="nx-pomo-label">专注 <span>选一个时长</span></div>
+          <div class="seg" id="pomo-tools"></div>
+        </div>
+
+        <div class="pomo-task nx-pomo-task" id="pomo-focus" hidden>
+          <span class="pomo-task-k">正在做</span>
+          <span class="pomo-task-t" id="pomo-focus-title"></span>
+          <button class="pomo-task-x" id="pomo-focus-x" title="不挂在这条上">×</button>
+        </div>
+
+        <div class="nx-pomo-list">
+          <div class="nx-pomo-list-head">
+            <span>今天要做的</span>
+            <em class="plc-n" id="pomo-list-n">0</em>
+          </div>
+          <div class="plc-body" id="pomo-list"></div>
+        </div>
+      </aside>
+
+      <!-- 右：中央舞台 -->
+      <section class="nx-pomo-stage">
+        <button class="code-chip" id="pomo-code">
+          <span class="dot" id="pomo-code-dot"></span>
+          <span id="pomo-code-name">选择一个板块</span>
+          <span class="code-num" id="pomo-code-num"></span>
+          <span class="caret">▾</span>
+        </button>
+
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 246 246">
+            <circle class="ring-bg" cx="123" cy="123" r="106"></circle>
+            <circle class="ring-fg" id="pomo-ring" cx="123" cy="123" r="106"></circle>
+          </svg>
+          <div class="ring-inner">
+            <div class="time" id="pomo-time">25:00</div>
+            <div class="phase" id="pomo-phase">专注</div>
+          </div>
+        </div>
+
+        <div class="pomo-ctrl">
+          <button class="btn primary xl" id="pomo-start">开始</button>
+        </div>
+
+        <div class="pomo-minor">
+          <button class="lnk" id="pomo-reset">重置</button>
+          <span class="lnk-dot">·</span>
+          <button class="lnk" id="pomo-skip" hidden>跳过休息</button>
+          <span class="lnk-dot" id="pomo-skip-dot" hidden>·</span>
+          <button class="lnk" id="pomo-config">25 / 5</button>
+        </div>
+
+        <div class="pomo-today" id="pomo-today"></div>
+
+        <p class="pomo-hint" id="pomo-hint">选一个板块，然后开始</p>
+        <button class="pomo-catch" id="pomo-catch" hidden>＋ 想到一件事，先丢进清单（不打断计时）</button>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- 仪表类：一行指标 = 一个工具 -->
+  <section class="view" id="view-metric">
+    <div class="hb-workspace-head" data-workspace="1"></div>
+    <div class="tool-strip" id="mv-tools"></div>
+    <div id="mv-body"></div>
+  </section>
+
+  <!-- 清单类：一行清单 = 一个工具 -->
+  <section class="view" id="view-state">
+    <div class="hb-workspace-head" data-workspace="1"></div>
+    <div class="tool-strip" id="st-tools"></div>
+    <div id="st-body"></div>
+  </section>
+
+  <!-- 周期类：一行对象模板 = 一个工具 -->
+  <section class="view" id="view-cycle">
+    <div class="hb-workspace-head" data-workspace="1"></div>
+    <div class="tool-strip" id="cy-tools"></div>
+    <div id="cy-body"></div>
+  </section>
+
+  <!-- 人物：集中式一级页，人物 / 近期 / 来往三段；详情另开一页 -->
+  <section class="view" id="view-people">
+    <div id="pp-body"></div>
+  </section>
+  <section class="view" id="view-person">
+    <div id="pe-body"></div>
+  </section>
+
+  <!-- 回顾：内部分「回顾 / 时间线」两个子页 -->
+  <section class="view" id="view-review">
+    <div class="nx-review-head"><div><span class="nx-eyebrow">REVIEW</span><h1>回顾</h1><p>本周投入、个人目标与最近四周的活动节奏。</p></div>
+      <div class="nx-review-actions">
+        <div class="seg seg-inline" id="rv-seg">
+          <button class="seg-item active" type="button" data-rv-tab="review">回顾</button>
+          <button class="seg-item" type="button" data-rv-tab="timeline">时间线</button>
+        </div>
+        <button class="nx-btn ghost" type="button" id="rv-to-timeline">查看时间线 →</button>
+      </div>
+    </div>
+
+    <div class="rv-pane" id="rv-pane-review">
+      <article class="nx-review-hero">
+        <div class="nx-review-copy"><span class="nx-eyebrow" id="rv-week-label">本周回顾 · 数字只从记录实时计算</span>
+          <h2>这一周，先看见开始</h2>
+          <p>数字只从真实记录实时计算，不补造没有发生的事。</p>
+          <div class="nx-review-total"><span class="rv-total" id="rv-total">0<small>h</small></span><span class="rv-delta flat" id="rv-delta">和上周持平</span></div>
+        </div>
+        <div class="nx-review-ring" id="rv-ring" style="--p:0"><b id="rv-ring-val">0%</b><span>本周状态</span></div>
+      </article>
+      <div class="nx-review-stats rv-stats" id="rv-stats"></div>
+      <a class="nx-panel rv-people-entry" id="rv-people-entry" href="#people">
+        <span class="nx-eyebrow">PEOPLE</span>
+        <b>人物 · 记住重要的人</b>
+        <small>生日、来往、该联系谁 →</small>
+      </a>
+      <div class="nx-review-grid">
+        <section class="nx-panel rv-goals" id="rv-goals"></section>
+        <section class="nx-panel nx-review-bars"><div class="nx-panel-head"><div><span class="nx-eyebrow">BY SUBJECT</span><h2>各科目投入</h2></div></div><div id="rv-bars"></div></section>
+      </div>
+      <div class="nx-review-grid">
+        <section class="nx-panel nx-review-heat"><div class="nx-panel-head"><div><span class="nx-eyebrow">LAST 4 WEEKS</span><h2>最近四周</h2></div></div><div id="rv-heat"></div></section>
+        <section class="nx-panel nx-review-insight rv-insight" id="rv-insight">
+          <span class="k">✳</span>
+          <span id="rv-insight-text">还没有数据。先记三条，这里就活了。</span>
+        </section>
+      </div>
+    </div>
+
+    <!-- 子页二：时间线（原独立页面并入，DOM id 原样保留） -->
+    <div class="rv-pane" id="rv-pane-timeline" hidden>
+      <div class="nx-timeline">
+        <div class="nx-timeline-head">
+          <div><span class="nx-eyebrow">RECORDS</span><h2>时间线</h2>
+            <p>所有生活记录按时间倒序汇总，可筛选、编辑和补记。</p></div>
+          <div class="nx-timeline-actions">
+            <button class="nx-btn primary" id="tl-head-add">＋ 记一笔</button>
+          </div>
+        </div>
+        <div class="nx-tl-summary" id="tl-summary"></div>
+        <div class="nx-tl-bar">
+          <div class="nx-tl-filters" id="tl-filters"></div>
+          <span class="nx-tl-total" id="tl-total"></span>
+        </div>
+        <div class="nx-panel nx-tl-list" id="tl-list"></div>
+        <button class="fab" id="tl-add" title="记一笔">＋</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我的：本地档案、生活重心、首页优先项与生活基准 -->
+  <!-- 我的：整页是一张两列网格。静态的「数据与备份」也在网格里，
+       避免它脱离列宽、独自撑满内容区而显得右边凸出。 -->
+  <section class="view" id="view-me">
+    <div class="hb-me-board" id="me-body">
+      <div class="hb-me-cells" id="hb-me-cells"></div>
+
+      <!-- 数据与备份：原「编码」页里的数据节奏与备份入口，能力保留 -->
+      <div class="hb-me-card hb-me-data">
+        <h2>数据与备份</h2>
+        <p>数据节奏、桌面提醒和备份文件都只在这台电脑上。</p>
+        <div class="ledger-box" id="ledger-box"></div>
+        <div class="foot-note">
+          <span>数据存在这台电脑的浏览器里，不会上传。</span>
+          <span>
+            <button class="btn ghost sm" id="data-notify">开启桌面提醒</button>
+            <button class="btn ghost sm" id="data-export">导出备份</button>
+            <button class="btn ghost sm" id="data-import">导入备份</button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- 熬夜模式 my 页三组：锚点放在 #me-body 之外，Auth.renderMePage() 重画不到这里 -->
+    <div id="hb-me-night"></div>
+  </section>
+
+    </main>
+  </div>
+
+</div>
+
+<div class="mask" id="mask" hidden></div>
+<div class="toast" id="toast"></div>
+
+<!-- ?v=56：改动代码后让浏览器重新取文件。file:// 打开时 Chrome 会缓存旧 JS，
+     只改文件内容不换 URL，用户看到的还是旧界面——这个查询串就是强制刷新。 -->
+<script src="js/facts/data/foods-cn.js?v=56"></script>
+<script src="js/shell/intro.js?v=56"></script>
+<script src="js/shell/session.js?v=56"></script>
+<script src="js/time/clock.js?v=56"></script>
+<script src="js/actions/temperature.js?v=56"></script>
+<script src="js/facts/store.js?v=63"></script>
+<script src="vendor/lunar.js?v=1"></script>
+<script src="js/facts/lunar-birthday.js?v=2"></script>
+<script src="js/actions/tool-registry.js?v=60"></script>
+<script src="js/shell/ui.js?v=59"></script>
+<script src="js/actions/nutrition.js?v=58"></script>
+<script src="js/actions/weight.js?v=57"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/shell/demo.js?v=56"></script>
+<script src="js/shell/auth.js?v=64"></script>
+<script src="js/shell/search.js?v=58"></script>
+<script src="js/shell/hub.js?v=72"></script>
+<script src="js/shell/workspace.js?v=64"></script>
+<script src="js/shell/guide.js?v=59"></script>
+<script src="js/workflow/workflow.js?v=57"></script>
+<script src="js/time/pomodoro.js?v=59"></script>
+<script src="js/actions/calorie.js?v=58"></script>
+<script src="js/actions/activity.js?v=57"></script>
+<script src="js/actions/sleep.js?v=57"></script>
+<script src="js/actions/intake.js?v=57"></script>
+<script src="js/actions/drinks.js?v=58"></script>
+<script src="js/actions/weight-page.js?v=59"></script>
+<script src="js/actions/mood.js?v=60"></script>
+<script src="js/actions/metric.js?v=66"></script>
+<script src="js/objects/state.js?v=70"></script>
+<script src="js/objects/people.js?v=32"></script>
+<script src="js/objects/person.js?v=10"></script>
+<script src="js/objects/people-graph.js?v=3"></script>
+<script src="js/objects/cycle.js?v=58"></script>
+<script src="js/facts/timeline.js?v=59"></script>
+<script src="js/facts/review.js?v=59"></script>
+<script src="js/facts/codes.js?v=56"></script>
+<script src="js/objects/board.js?v=62"></script>
+<script src="js/facts/ledger.js?v=61"></script>
+<script src="js/time/reminder.js?v=60"></script>
+<!-- 算法层：纯函数，不读 store、不碰 DOM。放在 modes 之前，谁用谁取 App.Models -->
+<script src="js/models/debt.js?v=1"></script>
+<script src="js/models/nap.js?v=1"></script>
+<script src="js/models/caffeine.js?v=2"></script>
+<script src="js/models/circadian.js?v=1"></script>
+<script src="js/models/forecast.js?v=3"></script>
+<script src="js/models/feed.js?v=2"></script>
+<script src="js/models/sleeplog.js?v=1"></script>
+<script src="js/modes/profile.js?v=3"></script>
+<script src="js/modes/night/kinds.js?v=3"></script>
+<script src="js/modes/night/data.js?v=6"></script>
+<script src="js/modes/night/home.js?v=5"></script>
+<script src="js/modes/night/me.js?v=1"></script>
+<script src="js/modes/night/sleeplog.js?v=3"></script>
+<script src="js/modes/night/feed.js?v=3"></script>
+<script src="js/modes/night/debt.js?v=4"></script>
+<script src="js/modes/night/nap.js?v=2"></script>
+<script src="js/modes/night/alertness.js?v=2"></script>
+<script src="js/modes/night/judge.js?v=4"></script>
+<script src="js/shell/app.js?v=67"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
