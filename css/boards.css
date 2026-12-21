@@ -1,0 +1,75 @@
+/* Life area overview: give each board its own illustration. */
+#view-board .theme-0001 {--pose:url(dawn-health.png) 100% 0/500% 200%;--tint:#ffe1b8}
+#view-board .theme-0002 {--pose:url(dawn-life.png) 66.667% 0/400% 300%;--tint:#ffdbe7}
+#view-board .theme-0003 {--pose:url(dawn-life.png) 0 50%/400% 300%;--tint:#d4efdd}
+#view-board .theme-0004 {--pose:url(dawn-health.png) 100% 100%/500% 200%;--tint:#cde9fa}
+#view-board .theme-0005 {--pose:url(dawn-tools.png) center/300% auto;--tint:#eee8ff}
+#view-board .theme-0006 {--pose:url(dawn-focus.png) 50% 100%/300% 200%;--tint:#ffddcb}
+#view-board .theme-0007 {--pose:url(dawn-life.png) 33.333% 100%/400% 300%;--tint:#e2dcff}
+#view-board .theme-0008 {--pose:url(dawn-life.png) 100% 100%/400% 300%;--tint:#ffdfec}
+#view-board .nx-board {container-type:inline-size}
+#view-board .nx-board .nx-board-hero {
+  isolation:isolate;position:relative;overflow:hidden;border-radius:22px;
+  background:linear-gradient(105deg,#fff3e7,#fff8ef55 52%,var(--tint)),url(dawn-2.png) left 62%/145% auto no-repeat;
+}
+#view-board .nx-board .nx-board-hero::before {display:none}
+#view-board .nx-board .nx-board-hero::after {
+  content:"";display:block;position:absolute;inset:50% auto auto 32%;transform:translate(-50%,-50%);
+  width:min(16%,158px);height:auto;aspect-ratio:1;background:var(--pose) no-repeat;
+  opacity:1;border:0;border-radius:0;pointer-events:none;z-index:0;filter:drop-shadow(0 6px 5px #95482522)
+}
+#view-board .nx-bh-ident {min-width:0}
+#view-board .nx-bh-ident p,#view-board .nx-bh-stats span,#view-board .nx-bd-sub {font-size:11px}
+#view-board .nx-bd-card {border-radius:19px}
+@container (min-width:960px) {
+  #view-board .nx-board-hero {display:grid;grid-template-columns:24% 16% 23% minmax(0,1fr);gap:1%;min-height:170px}
+  #view-board .nx-bh-art {grid-column:3}
+  #view-board .nx-bh-stats {grid-column:4;justify-content:flex-end}
+  #view-board .nx-bh-stats>div {min-width:0;flex:1}
+}
+@container (max-width:959px) {
+  #view-board .nx-board .nx-board-hero {display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
+  #view-board .nx-board .nx-board-hero::after {left:48%;width:128px;top:76px}
+  #view-board .nx-bh-art {justify-self:end}
+  #view-board .nx-bh-stats {grid-column:1/-1;width:100%}
+  #view-board .nx-bh-stats>div {flex:1;min-width:0}
+}
+@container (max-width:680px) {
+  #view-board .nx-board .nx-board-hero {grid-template-columns:minmax(0,1fr);padding:14px}
+  #view-board .nx-board .nx-board-hero::after {left:81%;width:min(30%,115px);top:67px}
+  #view-board .nx-bh-ident {width:66%;gap:6px;min-height:108px}
+  #view-board .nx-bh-art {display:none}
+  #view-board .nx-bh-stats {gap:5px}
+  #view-board .nx-bh-stats>div {padding:8px}
+}
+body[data-app-mode="night"] #view-board {
+  & .nx-board .nx-board-hero {background:radial-gradient(ellipse at 33% 95%,#51528e,#22294f 50%,#141932 98%)!important;border:1px solid var(--dusk-edge)}
+  & .nx-board .nx-board-hero::after {filter:drop-shadow(0 0 13px #b3baff66) brightness(.94)}
+  & :is(.nx-bd-card,.nx-panel,.nx-bd-note,.nx-rail-card) {background:var(--dusk-card)!important;border:1px solid var(--dusk-edge);box-shadow:0 6px 16px #07081a30}
+  & :is(.nx-bd-card,.nx-bd-note)::after {display:none}
+  & :is(.nx-bh-stats>div,.nx-bh-mini span,.nx-bh-note,.nx-bh-posters span,.nx-bh-tiles span,.nx-bh-cluster span,.nx-bh-icon,.nx-bd-ico,.nx-bd-act.ghost) {background:#343d67!important;color:#f1f3ff!important;border-color:#505c88}
+  & .nx-bh-ring {background:conic-gradient(#ffac8b calc(var(--p,0) * 1%),#525c88 0)!important}
+  & .nx-bh-ring b {color:#fff}
+  & .nx-bh-ring::after {background:#222949}
+  & :is(.nx-bh-stats span,.nx-bh-ident p,.nx-bh-ring span,.nx-bd-sub,.nx-bh-focus span) {color:#c4cdec}
+  & .nx-bd-act {min-height:36px;font-size:13px}
+  & .nx-bd-act:not(.ghost) {background:linear-gradient(#ff8468,#e95947);color:white}
+}
+body[data-app-mode="night"] #view-me {
+  & .nx-me-hero::before {display:none}
+  & .nx-me-profile-top {align-items:center;flex-wrap:nowrap}
+  & .nx-me-pet {width:32%;max-width:300px;height:auto;align-self:center}
+  & #hb-me-pet {height:auto;min-height:0;position:relative;justify-content:center}
+  & #hb-me-pet::before {content:"";display:block;width:100%;aspect-ratio:500/278;background:url(dusk-0.png) 94.4% 45.66% /317.2% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 68%,transparent)}
+  & #hb-me-pet :is(.hb-me-pet-tag,.hb-me-pet-status) {transform:none;white-space:normal;line-height:1.45;text-align:center;max-width:100%;height:auto;background:none;display:block;width:auto;padding:0}
+  & #hb-me-pet .hb-me-pet-tag {color:#ffd2a4;font-size:13px}
+  & .nx-me-profile-foot {margin-top:14px}
+  & .nx-me-name .field {min-width:0;flex:1}
+  & .nx-me-name button {flex-shrink:0}
+}
+@media(max-width:760px) {
+  body[data-app-mode="night"] #view-me .nx-me-profile-top {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  body[data-app-mode="night"] #view-me .nx-me-pet {grid-column:1/-1;width:210px;max-width:100%;margin:auto}
+  body[data-app-mode="night"] #view-me .nx-me-name {flex-wrap:wrap}
+}
+
