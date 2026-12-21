@@ -59,3 +59,61 @@ body[data-app-mode="night"] {
 }
 
 
+
+/* Night workspace entry points and drink detail */
+body[data-app-mode="night"] {
+  & :is(#view-tools .nx-focus-banner,#view-me .nx-me-hero,#view-metric .nx-metric-hero:has(~ .nx-metric-grid .dk-card)) {
+    position:relative; isolation:isolate; overflow:hidden;
+    background:linear-gradient(115deg,#171d40,#2e3564 62%,#181d3b)!important;
+    border:1px solid #858eda66; border-radius:22px; color:#f7f5ff;
+    box-shadow:0 10px 30px #05072155;
+  }
+  & :is(#view-tools .nx-focus-banner,#view-me .nx-me-hero)::before {
+    content:"";position:absolute;inset:auto 0 0 auto;width:min(54%,470px);aspect-ratio:500/278;
+    background:url(dusk-0.png) 94.4% 45.66% / 317.2% auto no-repeat;
+    mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent);
+    pointer-events:none;z-index:-1;opacity:1;
+  }
+  & #view-me .nx-me-hero::before {bottom:80px;right:1%;width:min(37%,310px)}
+  & #view-tools .nx-focus-banner::after, & #view-tools .nx-focus-pet, & #view-me #hb-me-pet svg {display:none}
+  & #view-tools :is(.nx-quick,.nx-focus-list,.nx-body-card,.nx-tool-card),
+  & #view-me :is(.nx-me-block,.nx-panel,.hb-me-card,.nx-me-account) {
+    background:var(--dusk-card)!important;border:1px solid var(--dusk-edge);border-radius:18px;
+  }
+  & #view-tools .nx-quick::after {opacity:.09}
+  & #view-tools .nx-timer-chip {background:#393f69!important;color:#fff!important}
+  & #view-tools .nx-timer-chip.active {background:#ffc18f!important;color:#282040!important}
+  & #view-me .nx-me-pet {align-self:flex-end;width:220px;max-width:38%}
+  & #view-me #hb-me-pet {display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;min-height:130px}
+  & #view-me :is(.hb-me-pet-tag,.hb-me-pet-status) {position:static;color:#fff;background:#151832d9;padding:3px 8px;border-radius:10px;font-size:11px;margin:1px}
+  & #view-me .hb-target-row {background:#1e2440;border-color:#404b71}
+  & #view-me :is(.hb-focus-opt,.hb-goal-opt):is(.active,[aria-pressed="true"]) {background:#423859;border-color:#ffa984}
+  & #view-me .nx-me-profile-foot {background:#131830ac;border-radius:14px;padding:12px}
+  & #view-me .hb-avatar-opt {display:grid;place-items:center;padding:0;background:#303759;border-color:#565e89}
+  & #view-me .hb-avatar-opt.active {background:#514262;border-color:#ffa882}
+  & #view-metric:has(.dk-card) {
+    --card:#202644;--line:#434c72;--ink:#f1f3ff;--ink-2:#d5dbfc;--ink-3:#b9c2e4;--bg:#151b35;
+    color-scheme:dark;
+    & .nx-metric {--dk-accent:#ffc294!important}
+    & .nx-metric-hero {background:linear-gradient(105deg,#1e2448,#343960,#191e3b)!important;border:1px solid var(--dusk-edge)}
+    & .nx-metric-hero::before {display:none}
+    & .nx-metric-hero::after {content:"";position:absolute;inset:50% auto auto 28%;transform:translateY(-50%);width:18%;height:auto;aspect-ratio:460/230;background:url(dusk-3.png) 45% 42.52% / 344.783% auto no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent);opacity:1;pointer-events:none;border:none}
+    & :is(.dk-card,.nx-panel) {background:var(--dusk-card)!important;border:1px solid var(--dusk-edge);border-radius:18px;color:#eef1ff}
+    & :is(.dk-row,.dk-preview,.dk-residual>div,.dk-curve) {background:#121831!important;color:#e0e5ff;border-radius:12px}
+    & :is(.dk-total,.dk-preview b,.dk-sec-h b,.nx-mh-big,.nx-mh-big b,.dk-metric b,.dk-est,.dk-residual b) {color:#ffca9e!important}
+    & :is(.dk-card label,.dk-card small,.dk-note,.dk-disclaimer,.dk-card p,.dk-bar-day span) {color:#c6ceec!important}
+    & .dk-card .field {background:#121831!important;border:1px solid #535d8a;color:#f3f5ff;min-height:40px;font-size:14px}
+    & .field::placeholder {color:#a9b3d6}
+    & .dk-row-main b {font-size:13px;color:#f1f3ff}
+    & .dk-curve text {fill:#cdd6fa}
+    & .dk-curve path {stroke:#ffc294}
+    & .dk-bar-day>i {background:#838fd8}
+    & .dk-bar-day.is-today>i {background:#ffc294}
+    & .dk-range .btn.is-on {background:#424d83;color:#fff;border-color:#9ea9fa}
+  }
+}
+@media(max-width:850px) {
+  body[data-app-mode="night"] #view-metric:has(.dk-card) .nx-metric-hero::after {display:none}
+  body[data-app-mode="night"] :is(#view-tools .nx-focus-banner,#view-me .nx-me-hero)::before {opacity:.38}
+}
+
