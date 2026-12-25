@@ -1,0 +1,54 @@
+.view[data-life-tool="想买"]{--life-tint:#ffdfde;--life-pose:0% 0%}
+.view[data-life-tool="买菜"]{--life-tint:#d9eed2;--life-pose:33.333333333333336% 0%}
+.view[data-life-tool="买衣"]{--life-tint:#ffdaeb;--life-pose:66.66666666666667% 0%}
+.view[data-life-tool="衣橱"]{--life-tint:#e5defb;--life-pose:100% 0%}
+.view[data-life-tool="多肉"]{--life-tint:#d6f0d8;--life-pose:0% 50%}
+.view[data-life-tool="鱼缸"]{--life-tint:#c6eff8;--life-pose:33.333333333333336% 50%}
+.view[data-life-tool="猫砂"]{--life-tint:#ffe5cf;--life-pose:66.66666666666667% 50%}
+.view[data-life-tool="滤芯"]{--life-tint:#d7eafa;--life-pose:100% 50%}
+.view[data-life-tool="换洗"]{--life-tint:#d8edee;--life-pose:0% 100%}
+#view-metric:has(.nx-reading){--life-tint:#e6dffc;--life-pose:33.333333333333336% 100%}
+.view[data-life-tool="书单"]{--life-tint:#f6e5c8;--life-pose:66.66666666666667% 100%}
+.view[data-life-tool="影单"]{--life-tint:#ecdcf5;--life-pose:100% 100%}
+
+@scope (body:not([data-app-mode="night"])) {
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-ws-card,.nx-metric-hero){position:relative;min-height:195px;background:linear-gradient(100deg,#fff0df 2%,#fff4e73d 41%,var(--life-tint) 84%),url(dawn-2.png) left 59%/148% auto;border:1px solid white;box-shadow:0 6px 16px #84402612}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-ws-card,.nx-metric-hero)::before,.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-ws-art{display:none}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-ws-card,.nx-metric-hero)::after{content:"";display:block;position:absolute;inset:50% auto auto 43%;width:160px;height:160px;transform:translateY(-50%);border:0;border-radius:0;background:url(dawn-life.png) var(--life-pose)/400% 300% no-repeat;opacity:1;z-index:3;pointer-events:none;filter:drop-shadow(0 7px 5px #8e462622)}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-reading .nx-metric-hero::after{left:32%;width:130px;height:130px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-ws-stat{background:#fffdf6c9;border:1px solid white;padding:16px;border-radius:20px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-ws-stat span,.nx-ws-stat small,.nx-ws-baseline,.nx-ws-identity p,.nx-ws-actions button,.nx-cycle-stats span,.nx-cycle-note,.nx-cycle-head p,.nx-ward-hints span,.nx-ward-head p,.nx-cycle-foot,.nx-todo-sub,small){font-size:12px;line-height:1.55}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-panel,.nx-cycle-card,.st-row,.st-add,.nx-cycle-foot){box-shadow:inset 0 1px white,0 6px 16px #743f2110;border:1px solid #fff;border-radius:20px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-panel,.st-add,.nx-cycle-foot){background:linear-gradient(120deg,#fffdfa,#fff9f3)}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-card.s-ok{background:linear-gradient(140deg,var(--life-tint),#fffdf7)}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-card{padding:22px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-name{font-size:18px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-stats b{font-size:27px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-dots i{height:10px;border-radius:9px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-chip{font-size:12px;padding:6px 10px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-cycle-do,.nx-cycle-more,.nx-cycle-play,.nx-btn,.btn,.seg-item,input,.field){font-size:14px;border-radius:14px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.nx-cycle-do,.btn.primary,.nx-btn.primary){box-shadow:0 4px 9px #c9533521,inset 0 1px #fff6}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .seg-item{padding:9px 15px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .seg-item.active{background:#482d22;color:white}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) :is(.st-title,.st-name,.nx-todo-main b){font-size:15px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-ws-identity h2{color:#422a20}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-ws-icon{box-shadow:0 4px 10px #6631141c}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-ws-list.nx-ws-card::after{left:39%;width:146px;height:146px}
+#view-metric.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-reading .nx-metric-hero{background:linear-gradient(100deg,#fff0df 2%,#fff4e73d 41%,var(--life-tint) 84%),url(dawn-2.png) left 59%/148% auto}
+#view-metric.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-reading .nx-metric-hero::after{display:block;content:"";background:url(dawn-life.png) 33.33333% 100%/400% 300% no-repeat;left:32%;width:126px;height:126px;top:50%;transform:translateY(-50%)}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-stats{gap:20px}
+.view.active:is([data-life-tool]:not([data-life-tool=""]),:has(.nx-reading)) .nx-cycle-stats b{font-size:24px}
+
+@media(max-width:1399px) {
+ .view.active[data-life-tool]:not([data-life-tool=""]) .nx-ws-card::after {width:115px;height:115px;left:36%}
+ #view-metric.view.active .nx-reading .nx-metric-hero::after {width:96px;height:96px}
+}
+@media(max-width:1199px) {
+ .view.active[data-life-tool]:not([data-life-tool=""]) .nx-ws-card::after,#view-metric.view.active .nx-reading .nx-metric-hero::after {display:none}
+ .view.active[data-life-tool]:not([data-life-tool=""]) .nx-ws-card {background:linear-gradient(105deg,#fff0df,var(--life-tint));min-height:0}
+}
+@media(max-width:720px) {
+ .view.active[data-life-tool]:not([data-life-tool=""]) .nx-cycle-card {padding:14px}
+ .view.active[data-life-tool]:not([data-life-tool=""]) .nx-cycle-stats {gap:8px;flex-wrap:wrap}
+}
+}

@@ -1,0 +1,41 @@
+/* Daytime health tools. Sprite positions follow the active metric panel. */
+@scope (body:not([data-app-mode="night"])) {
+#view-metric:has(.theme-temp){--health-tint:#ffe0cc;--health-pose:0% 0%}
+#view-metric:has(.theme-weight){--health-tint:#c9eee1;--health-pose:25% 0%}
+#view-metric:has(.theme-mood){--health-tint:#e6ddff;--health-pose:50% 0%}
+#view-metric:has(.nx-sleep){--health-tint:#d8deff;--health-pose:75% 0%}
+#view-metric:has(.theme-cal){--health-tint:#ffe6bc;--health-pose:100% 0%}
+#view-metric:has(.theme-water){--health-tint:#cbf1ff;--health-pose:0% 100%}
+#view-metric:has(.theme-coffee){--health-tint:#ecd5c2;--health-pose:25% 100%}
+#view-metric:has(.theme-beverage){--health-tint:#ffdce5;--health-pose:50% 100%}
+#view-metric:has(.theme-steps){--health-tint:#d2f1ce;--health-pose:75% 100%}
+#view-metric:has(.theme-mile){--health-tint:#c5e5ff;--health-pose:100% 100%}
+#view-metric :is(.nx-metric-hero,.nx-ws-card){background:linear-gradient(95deg,#fff4e6 5%,#fff7eb55 38%,var(--health-tint) 85%),url(dawn-2.png) left 62%/145% auto;position:relative;min-height:200px;border:1px solid white;box-shadow:0 7px 23px #84391412}
+#view-metric :is(.nx-metric-hero,.nx-ws-card)::before{display:none}
+#view-metric :is(.nx-metric-hero,.nx-ws-card)::after{content:"";display:block;position:absolute;inset:50% auto auto 31%;width:154px;height:154px;transform:translateY(-50%);border:0;border-radius:0;background:url(dawn-health.png) var(--health-pose)/500% 200% no-repeat;opacity:1;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 6px #97523520)}
+#view-metric .nx-mood-hero::after{left:23%;width:107px;height:107px;top:37%}
+#view-metric :is(.nx-panel,.dk-card,.cal-sec,.sl-trend){box-shadow:inset 0 1px white,0 6px 18px #743f2110;border:1px solid #fff;border-radius:24px;background:linear-gradient(125deg,#fffdfa,#fff9f3)}
+#view-metric :is(input,select,textarea){border-radius:12px;box-shadow:inset 0 2px 4px #764b2310}
+#view-metric :is(button,.field,label,.seg-item){font-size:13px}
+#view-metric :is(small,p,.nx-ws-stat span,.nx-ws-baseline){font-size:12px;line-height:1.5}
+#view-metric :is(h3,.nx-panel-head b){font-size:19px}
+#view-metric .seg-item{min-height:35px;padding-inline:13px}
+#view-metric .seg-item.active{background:#492e22;color:white;box-shadow:0 4px 9px #5c351b1a}
+#view-metric .nx-btn{box-shadow:0 4px 9px #773f2114}
+#view-metric .dk-form-grid input,#view-metric .dk-form-grid select{min-height:42px;font-size:14px}
+#view-metric .nx-metric-hero button{border-radius:15px}
+#view-metric .nx-cal .nx-metric-hero::after{width:98px;height:98px;left:31%;top:35%}
+#view-metric .nx-mood-hero::after{left:24%;width:86px;height:86px;top:28%}
+#view-metric .nx-ws-card::after{left:43%}
+#view-metric .nx-metric-hero button{font-size:11px}
+#view-metric .nx-metric-hero p{max-width:310px}
+
+@media(max-width:1399px){
+ #view-metric :is(.nx-metric-hero,.nx-ws-card)::after {width:105px;height:105px;left:32%}
+ #view-metric .nx-mood-hero::after,#view-metric .nx-cal .nx-metric-hero::after {display:none}
+}
+@media(max-width:1199px){
+ #view-metric :is(.nx-metric-hero,.nx-ws-card)::after {display:none}
+ #view-metric :is(.nx-metric-hero,.nx-ws-card) {min-height:0;background:linear-gradient(110deg,#fff4e6,var(--health-tint))}
+}
+}

@@ -1,0 +1,64 @@
+body:not([data-app-mode="night"]) .nx-search-panel{max-height:min(610px,78vh);padding:10px;border-radius:22px;box-shadow:0 24px 46px #56281729;background:#fffdf9}
+body:not([data-app-mode="night"]) .nx-search-result{min-height:62px;border-bottom:1px solid #f5e9df;padding:10px 15px;gap:16px}
+body:not([data-app-mode="night"]) .nx-search-result:is(:hover,.active){background:#ffede2;border-radius:14px}
+body:not([data-app-mode="night"]) .nx-search-kind{font-size:12px;padding:5px 9px}
+body:not([data-app-mode="night"]) .nx-search-copy b,body:not([data-app-mode="night"]) .nx-reminder-main b{font-size:15px}
+body:not([data-app-mode="night"]) .nx-search-copy small,body:not([data-app-mode="night"]) .nx-reminder-main small{font-size:12px}
+body:not([data-app-mode="night"]) .modal:has(.nx-reminder),body:not([data-app-mode="night"]) .modal:has(.nx-add){width:min(580px,94vw);max-width:580px;padding:22px;border-radius:30px;background:#fffcf7}
+body:not([data-app-mode="night"]) .nx-reminder-head,body:not([data-app-mode="night"]) .nx-add-head{padding:18px;border-radius:19px;background:linear-gradient(90deg,#ffede3 28%,transparent 75%),url(dawn-2.png) right center/auto 145% no-repeat,#ffede3}
+body:not([data-app-mode="night"]) .nx-reminder-head{padding-right:150px;position:relative}
+body:not([data-app-mode="night"]) .nx-reminder-head .nx-btn{position:absolute;right:12px;bottom:6px;font-size:11px}
+body:not([data-app-mode="night"]) .nx-reminder-row{min-height:68px;background:white;border:1px solid #efdfd3;box-shadow:0 3px 6px #84381209;border-radius:16px;padding:10px 16px}
+body:not([data-app-mode="night"]) .nx-reminder-icon{font-size:21px}
+body:not([data-app-mode="night"]) .nx-reminder-row[data-urgent=true]{background:#fff3ec;color:#ac4227}
+body:not([data-app-mode="night"]) .nx-reminder-list{max-height:620px}
+body:not([data-app-mode="night"]) .nx-add .field-label,body:not([data-app-mode="night"]) .nx-add button,body:not([data-app-mode="night"]) .nx-add .field{font-size:15px}
+body:not([data-app-mode="night"]) .nx-add .fchip{font-size:14px;padding:9px 16px}
+body:not([data-app-mode="night"]) .nx-add .modal-field{margin-top:18px}
+body:not([data-app-mode="night"]) .nx-add .btn{padding:12px 24px}
+body:not([data-app-mode="night"]) .nx-add-head p,body:not([data-app-mode="night"]) .nx-reminder-head p{font-size:13px}
+body:not([data-app-mode="night"]) .nx-add-head h2,body:not([data-app-mode="night"]) .nx-reminder-head h2{font-size:26px}
+body:not([data-app-mode="night"]) :is(.nx-reminder,.nx-add,.nx-guide) .nx-eyebrow{font-size:11px}
+
+/* Daytime tools and shared board cards */
+@scope (body:not([data-app-mode="night"])) {
+ .nx-focus-banner {background:linear-gradient(105deg,#e85038 4%,#fa7458a8 56%,#ff997242),url(dawn-2.png) left 60%/145% auto no-repeat,#fa755b;background-blend-mode:normal,overlay,normal}
+ .nx-focus-banner::before,.nx-focus-banner::after,.nx-focus-banner .nx-focus-pet>* {display:none}
+ .nx-focus-banner .nx-focus-pet {position:absolute;inset:auto 0 -9% auto;width:min(46%,360px);height:auto;aspect-ratio:1;pointer-events:none;background:url(dawn-tools.png) left center/300% auto no-repeat}
+ .nx-focus-copy {max-width:60%;overflow-wrap:anywhere;text-shadow:0 1px 3px #95341355}
+ .nx-focus-actions,.nx-focus-copy button {text-shadow:none}
+ .nx-focus-actions .nx-btn,.nx-focus-main b,.nx-quick-tag,.nx-bd-top b,.nx-guide-grid h3 {font-size:15px}
+ .nx-quick-top {justify-content:flex-start;gap:10px}
+ .nx-quick-tag {color:#583a30;font-weight:750}
+ .nx-focus-main small,.nx-quick-main small,.nx-focus-sub,.nx-bd-sub,.nx-bd-top em,.nx-guide-grid p,.nx-guide-steps p,.nx-guide-hero p,.nx-guide-foot>span {font-size:12px;line-height:1.5}
+ .nx-quick,.nx-focus-list,.nx-board .nx-bd-card,.nx-guide-grid article,.nx-guide-steps article {box-shadow:inset 0 1px white,0 5px 14px #7c3c2210}
+ .nx-quick-ico,.nx-focus-ico,.nx-bd-ico,.nx-reminder-icon {box-shadow:0 3px 7px #984b2815,inset 0 1px white}
+ .nx-board .nx-bd-act,.nx-guide .nx-btn {font-size:13px;min-height:36px}
+ .nx-board .nx-bd-act:not(.ghost),.nx-add .primary {background:linear-gradient(#ff785d,#f2543a);color:white}
+ .nx-board.theme-0005 .nx-board-hero,.nx-guide .nx-guide-hero {background:linear-gradient(100deg,#ffede2 2%,#fff7eb36 65%,#eee8ffcd),url(dawn-2.png) left 62%/145% auto no-repeat}
+ .nx-board.theme-0005 .nx-board-hero::before,.nx-board.theme-0005 .nx-board-hero::after {display:none}
+ .nx-guide .nx-guide-hero {position:relative;padding-right:145px}
+ .nx-guide .nx-guide-hero::after {content:"";position:absolute;right:6px;bottom:-16px;width:145px;height:145px;background:url(dawn-tools.png) right center/300% auto no-repeat;pointer-events:none}
+ .nx-guide .nx-guide-steps h3 {font-size:18px}
+ .nx-guide .nx-guide-steps article>span {font-size:24px}
+ .nx-guide .nx-guide-grid article {padding:12px}
+ .modal:has(.nx-guide) {width:min(920px,94vw);max-width:920px}
+ .nx-guide-grid .nx-btn {white-space:nowrap}
+ .nx-board.theme-0005 .nx-board-hero {isolation:isolate}
+ @media(min-width:1300px) {
+  .nx-board.theme-0005 .nx-board-hero::after {content:"";display:block;position:absolute;inset:auto auto -14px 25%;width:170px;height:170px;transform:none;border-radius:0;opacity:1;pointer-events:none;border:0;background:url(dawn-tools.png) center/300% auto no-repeat;z-index:-1}
+ }
+ @media(max-width:800px) {
+  .nx-focus-copy {max-width:100%}
+  .nx-focus-banner .nx-focus-pet {display:none}
+  .nx-guide .nx-guide-hero::after {display:none}
+  .nx-guide .nx-guide-hero {padding:14px}
+  .nx-guide .nx-guide-grid,.nx-guide .nx-guide-steps {grid-template-columns:1fr}
+ }
+}
+@media(max-width:600px) {
+ body:not([data-app-mode="night"]) :is(.nx-add-head,.nx-reminder-head){background:#fff0e6;padding:12px;display:block}
+ body:not([data-app-mode="night"]) .nx-reminder-head .nx-btn {position:static;margin-top:6px}
+ body:not([data-app-mode="night"]) .modal:has(.nx-add,.nx-reminder){padding:14px}
+}
+

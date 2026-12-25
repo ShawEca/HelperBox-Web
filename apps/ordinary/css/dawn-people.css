@@ -1,0 +1,51 @@
+.pp-head{--scene:0% 0%}
+.pp-page:has(.pp-recent-panel) .pp-head{--scene:50% 0%}
+.pp-page:has(.pp-ledger-panel) .pp-head{--scene:100% 0%}
+.pp-page:has(.pp-graph-panel) .pp-head{--scene:0% 100%}
+.pe-hero{--scene:0% 0%}
+.ppm:has(#pf-save){--scene:0% 0%}
+.ppm:has(#cf-save){--scene:100% 0%}
+.ppm:has(#gf-save){--scene:50% 0%}
+.ppm:has(#lf-save){--scene:0% 100%}
+.ppm:has(#df-save){--scene:50% 0%}
+.ppm:has(#fm-save){--scene:50% 100%}
+.ppm{--scene:100% 100%}
+.ppm.ppm-wide{--scene:0% 100%}
+.nx-review-hero{--scene:50% 100%}
+.nx-timeline-head{--scene:100% 100%}
+body:not([data-app-mode="night"]) .pp-page,body:not([data-app-mode="night"]) .pe-page{max-width:1230px;padding:14px 16px 50px}
+body:not([data-app-mode="night"]) :is(.pp-head,.pe-hero,.nx-review-hero,.nx-timeline-head){position:relative;border-radius:24px;background:linear-gradient(100deg,#fff1e5 8%,#ffeadc55 56%,#f8e7e4e8),url(dawn-2.png) left 61%/148% auto;border:1px solid white;padding:20px 26px;min-height:130px;box-shadow:0 6px 18px #80351a10}
+body:not([data-app-mode="night"]) :is(.pp-head,.pe-hero,.nx-review-hero,.nx-timeline-head,.ppm)::after{position:absolute;content:"";width:128px;height:128px;left:55%;top:50%;transform:translateY(-50%);background:url(dawn-people.png) var(--scene)/300% 200% no-repeat;mask-image:radial-gradient(ellipse,black 51%,transparent 74%);pointer-events:none;z-index:2}
+body:not([data-app-mode="night"]) .nx-review-hero::after{width:190px;height:190px;left:57%}
+body:not([data-app-mode="night"]) :is(.pp-card,.pp-panel,.pe-card,.pe-stats,.nx-tl-stat,.nx-review .stat,#view-review .nx-panel){background:#fffcf7;border:1px solid #fff;border-radius:18px;box-shadow:0 5px 14px #80401b0e}
+body:not([data-app-mode="night"]) :is(.pp-head h1,.pe-hero h1){font-size:31px;color:#44271e}
+body:not([data-app-mode="night"]) :is(.pp-page,.pe-page,.nx-timeline,.nx-review) :is(button,input,select){font-size:13px}
+body:not([data-app-mode="night"]) :is(.pp-page,.pe-page) :is(small,p){font-size:12px;line-height:1.5}
+body:not([data-app-mode="night"]) .mask:has(.ppm) .modal{width:min(540px,94vw);max-width:min(540px,94vw);padding:22px 26px;background:#fffcf7;border-radius:26px;border:1px solid white;box-shadow:0 22px 80px #59301933}
+body:not([data-app-mode="night"]) .mask:has(.ppm-wide) .modal{width:min(690px,94vw);max-width:min(690px,94vw)}
+body:not([data-app-mode="night"]) .ppm{position:relative}
+body:not([data-app-mode="night"]) .ppm::after{left:auto;right:6px;top:0;transform:none;width:86px;height:86px}
+body:not([data-app-mode="night"]) .ppm .ppm-eyebrow{background:linear-gradient(100deg,#ffede0,transparent),url(dawn-2.png) left 60%/148% auto;display:block;height:90px;border-radius:16px;padding:16px;margin:0 0 -60px;color:#b34c39}
+body:not([data-app-mode="night"]) .nx-modal .ppm h2{padding-right:92px;overflow-wrap:anywhere;margin:0 0 32px 16px;font-size:23px}
+body:not([data-app-mode="night"]) .ppm .ppm-lead{font-size:13px;margin-bottom:14px}
+body:not([data-app-mode="night"]) .ppm :is(input,textarea,select){border-radius:11px;font-size:14px;background:#fff}
+body:not([data-app-mode="night"]) .ppm .ppm-chip{border-radius:12px;font-size:13px}
+body:not([data-app-mode="night"]) .ppm .ppm-foot{position:sticky;bottom:-1px;z-index:4;background:#fffcf7;padding-block:10px}
+body:not([data-app-mode="night"]) .ppm .ppm-sec-h h3{font-size:15px}
+body:not([data-app-mode="night"]) .ppm .ppm-sec{margin-bottom:10px}
+body:not([data-app-mode="night"]) .ppm .ppm-foot button,body:not([data-app-mode="night"]) .pp-btn{box-shadow:0 3px 8px #8e492316}
+body[data-view="people"] .pp-graph-box{min-height:460px;height:460px;flex:none}
+body[data-view="people"] #pp-graph{height:410px;min-height:410px;width:100%}
+body[data-view="people"] .pp-graph-panel{min-height:600px}
+body[data-view="people"] .pp-body{min-height:580px;height:auto;align-items:start}
+body[data-view="people"] .pp-card{height:auto;min-height:max-content;flex-shrink:0}
+body[data-view="people"] .pp-rail{height:auto;overflow:visible;gap:12px}
+body:not([data-app-mode="night"]):has(#pf-save) .mask:has(.ppm) .modal{width:min(610px,94vw);max-width:min(610px,94vw);padding-block:14px}
+body:not([data-app-mode="night"]):has(#pf-save) .ppm .ppm-sec{margin-bottom:5px}
+body:not([data-app-mode="night"]):has(#pf-save) .ppm textarea{min-height:44px;height:44px}
+body:not([data-app-mode="night"]):has(#pf-save) .ppm .ppm-foot{padding:5px 0}
+body:not([data-app-mode="night"]) .pe-hero{margin-bottom:12px}
+
+@media(max-width:1100px){
+body:not([data-app-mode="night"]) :is(.pp-head,.pe-hero,.nx-review-hero,.nx-timeline-head)::after{display:none}
+}

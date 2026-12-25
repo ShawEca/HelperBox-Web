@@ -1,0 +1,69 @@
+/* 月光守夜 */
+body[data-app-mode="night"] {
+  --nx-bg:#10111d;
+  --nx-paper:#1a1c2c;
+  --nx-paper-2:#232539;
+  --nx-ink:#f2f2fb;
+  --nx-muted:#b8bed5;
+  --nx-faint:#9ca6c1;
+  --nx-line:#bfcaff29;
+  --nx-coral:#ff8069;
+}
+body[data-app-mode="night"] .tn-root {
+  --paper:#1d2032;
+  --raise:#292c44;
+  --ink:#f5f5ff;
+  --muted:#bfc4de;
+  --faint:#a5acca;
+  --line:#c3cbff29;
+  --coral:#ff826c;
+  container-type:inline-size;
+}
+body[data-app-mode="night"] .tn-root :is(.card,.kpi) {
+  background:linear-gradient(125deg,#24273b,#1b1d2d 80%);
+  box-shadow:inset 0 1px #ffffff09,0 6px 18px #08081524;
+}
+body[data-app-mode="night"] .tn-root .hero {
+  background:linear-gradient(140deg,#171a30,#343861);
+  min-height:190px;
+}
+body[data-app-mode="night"] .tn-root .hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  margin:auto;
+  max-width:1090px;
+  background:url(moonlight.png) center / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 33%,#000 83%,transparent);
+  pointer-events:none;
+}
+body[data-app-mode="night"] .tn-root .hero::after {
+  background:radial-gradient(circle,#ffdcb32b,transparent 62%);
+}
+body[data-app-mode="night"] .tn-root .hero-r {gap:14px}
+body[data-app-mode="night"] .tn-root .hero-r .stat {
+  background:#131528e8;
+  border:1px solid #ffffff21;
+  border-radius:19px;
+  padding:12px 14px;
+  --faint:#cccfe6;
+}
+body[data-app-mode="night"] .tn-root .moon svg {
+  filter:sepia(1) saturate(1.8) brightness(1.14) drop-shadow(0 0 14px #ffd49c99);
+  transform:translateY(-75px) scale(1.35);
+}
+@container (max-width:980px) {
+  body[data-app-mode="night"] .tn-root .hero-r {gap:6px}
+  body[data-app-mode="night"] .tn-root .moon {display:none}
+  body[data-app-mode="night"] .tn-root .hero-r .stat {padding:9px}
+}
+@container (max-width:840px) {
+  body[data-app-mode="night"] .tn-root .hero {flex-direction:column;align-items:start;gap:14px}
+  body[data-app-mode="night"] .tn-root .hero::before {left:34%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+  body[data-app-mode="night"] .tn-root .hero-btns {flex-wrap:wrap}
+}
+@container (min-width:841px) and (max-width:1100px) {
+  body[data-app-mode="night"] .tn-root .hero::before {
+    background-image:linear-gradient(90deg,#161932db 300px,transparent 405px),url(moonlight.png);
+  }
+}

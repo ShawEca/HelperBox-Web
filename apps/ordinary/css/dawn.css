@@ -1,0 +1,67 @@
+/* Morning artwork is decorative. Keep the original controls and motion preferences. */
+#hb-touch-intro { background:#ffe9df url(dawn-0.png) center / cover no-repeat }
+#hb-touch-intro::before,#hb-touch-intro::after,#hb-touch-intro .hb-touch-orbit,
+#hb-touch-intro small { display:none }
+#hb-touch-intro .hb-touch-stage { position:absolute;top:52%;padding:0;text-align:center }
+#hb-touch-intro b { font-size:clamp(32px,8vmin,86px);letter-spacing:.01em;color:#492719 }
+#hb-touch-intro p { margin-top:2vh;font-size:clamp(13px,2.5vmin,25px);letter-spacing:.13em;color:#774632 }
+#hb-touch-intro .hb-touch-progress { bottom:24%;overflow:visible;background:#fff9 }
+#hb-touch-intro .hb-touch-progress i::after { content:'✦';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#ffbd34;font-size:24px;text-shadow:0 0 5px white }
+#hb-touch-intro .hb-touch-hint { color:#835844;font-size:13px }
+@media (min-aspect-ratio: 17/9) { #hb-touch-intro {background-size:100% 100%} }
+@media (max-aspect-ratio: 4/5) { #hb-touch-intro {background-size:190% auto;background-position:center 32%} }
+
+/* Both profile entry states share the same left panel. */
+.nx-auth .nx-auth-story {
+ background:linear-gradient(transparent 54%,#ffefe5 72%),url(dawn-1.png) center -70px / 100% auto no-repeat,#ffefe5;
+}
+.nx-auth .nx-auth-mascot { visibility:hidden;min-height:155px }
+.nx-auth .nx-auth-copy p,.nx-auth .nx-auth-sub {font-size:13px}
+.nx-auth .nx-auth-features span,.nx-auth .nx-auth-foot {font-size:11px}
+.nx-auth .nx-account-list {gap:12px;max-height:32vh;overflow:auto;padding:3px}
+.nx-auth .hb-account-row {min-height:74px;border-radius:18px;background:#fffaf6;box-shadow:0 4px 12px #8c432010}
+.nx-auth .hb-account-main b {font-size:19px;overflow-wrap:anywhere}
+.nx-auth .hb-account-main small,.nx-auth .hb-account-row em {font-size:12px}
+.nx-auth .nx-auth-new,.nx-auth .nx-auth-demo {min-height:52px;font-size:16px;border-radius:16px}
+.nx-auth .nx-auth-demo {color:white;background:linear-gradient(#ff7960,#ea5036);box-shadow:0 4px #c54e39;margin:10px 0}
+.nx-auth .nx-auth-demo:hover {filter:brightness(.94)}
+.nx-auth .hb-auth-foot #hb-demo-workspace {font-size:13px;color:#ab422e;padding:6px}
+
+/* Ordinary workspace only */
+
+ body:not([data-app-mode="night"]) .nx-home-hero {
+  background:linear-gradient(110deg,#ffe4d8,#fff3e4);
+ }
+ body:not([data-app-mode="night"]) .nx-home-hero::before {
+  content:"";position:absolute;inset:0 0 0 auto;width:min(100%,995px);height:100%;border-radius:0;transform:none;
+  background: url(dawn-2.png) right center / auto 332px no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#0009 35%,black 82%);
+ }
+ body:not([data-app-mode="night"]) .nx-home-mascot,body:not([data-app-mode="night"]) .nx-kpi::after {display:none}
+ body:not([data-app-mode="night"]) .nx-home-stats {margin-right:224px;padding-right:0;flex-shrink:0;gap:18px}
+ body:not([data-app-mode="night"]) .nx-home-copy {min-width:0;overflow-wrap:anywhere}
+ body:not([data-app-mode="night"]) .nx-home-copy p {font-size:13px}
+ body:not([data-app-mode="night"]) .nx-home-stat span,body:not([data-app-mode="night"]) .nx-kpi-sub,body:not([data-app-mode="night"]) .nx-home-quick-main small,body:not([data-app-mode="night"]) .nx-home-quick-val small {font-size:11px;color:#795e51}
+ body:not([data-app-mode="night"]) .nx-kpi,body:not([data-app-mode="night"]) #hb-home .nx-panel,body:not([data-app-mode="night"]) .nx-home-hero {box-shadow:inset 0 1px 1px #fff,0 6px 16px #8546260d}
+ body:not([data-app-mode="night"]) .nx-kpi-label,body:not([data-app-mode="night"]) .nx-home-quick-main b,body:not([data-app-mode="night"]) .nx-home-quick-val b,body:not([data-app-mode="night"]) .nx-nav .tn {font-size:14px}
+ body:not([data-app-mode="night"]) .nx-home-quick-ico,body:not([data-app-mode="night"]) .nx-kpi-ico,body:not([data-app-mode="night"]) .nx-logo-mark {box-shadow:inset 0 2px 3px #fff9,0 3px 7px #aa643326}
+ body:not([data-app-mode="night"]) .nx-kpi-track {height:7px}
+ body:not([data-app-mode="night"]) .nx-kpi-track i,body:not([data-app-mode="night"]) .nx-hero-actions .primary {background:linear-gradient(110deg,#ff8868,#f45539)}
+ body:not([data-app-mode="night"]) .nx-hero-actions .nx-btn {border-radius:22px;font-size:13px}
+ @media(max-width:1240px) {
+  body:not([data-app-mode="night"]) .nx-home-stats {margin-right:172px;gap:12px}
+  body:not([data-app-mode="night"]) .nx-home-hero::before {width:min(100%,768px);background-size:auto 256px}
+  body:not([data-app-mode="night"]) .nx-hero-actions .nx-btn {padding-inline:10px;font-size:12px}
+  body:not([data-app-mode="night"]) .nx-home-hero {gap:12px;padding-inline:22px}
+  body:not([data-app-mode="night"]) .nx-home-copy h1 {font-size:32px}
+ }
+ @media(max-width:960px) {
+  body:not([data-app-mode="night"]) .nx-home-hero::before {width:min(100%,630px);height:210px;top:auto;background-size:630px auto;mask-image:linear-gradient(transparent,black 35%),linear-gradient(90deg,transparent,black 75%);mask-composite:intersect}
+  body:not([data-app-mode="night"]) .nx-home-stats {margin:0;align-self:flex-start}
+  body:not([data-app-mode="night"]) .nx-home-copy {max-width:100%}
+ }
+ @media(max-width:560px) {
+  body:not([data-app-mode="night"]) .nx-home-hero {padding-bottom:125px}
+  body:not([data-app-mode="night"]) .nx-home-hero::before {height:160px;background-size:480px auto;bottom:-22px}
+  body:not([data-app-mode="night"]) .nx-home-copy h1 {font-size:26px}
+ }

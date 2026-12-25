@@ -1,0 +1,38 @@
+/* Focus and action views. Keep each theme local to its workspace. */
+@scope (body:not([data-app-mode="night"]) :is([data-focus-theme]:not([data-focus-theme=""]),.modal:has(.nx-pm-done))) {
+ :scope {--pos:0% 0%;--tone:#fa674c;--wash:#ffe1d4}
+ :scope[data-focus-theme=deep]{--pos:50% 0%;--tone:#8272c2;--wash:#e7e4ff}
+ :scope[data-focus-theme=rest]{--pos:100% 0%;--tone:#349881;--wash:#d8f3e7}
+ :scope[data-focus-theme=up]{--pos:0% 100%;--tone:#e58b30;--wash:#ffebc4}
+ :scope[data-focus-theme=todo]{--pos:50% 100%;--wash:#ffe5d9}
+ :scope[data-focus-theme=habit],:scope.modal{--pos:100% 100%;--wash:#ffebc2}
+ .nx-ws-card,.nx-pmd-hero{position:relative;background:linear-gradient(100deg,#fff1e3 6%,transparent 58%,var(--wash)),url(dawn-2.png) left 62%/148% auto;border:1px solid white;box-shadow:0 6px 20px #8b451315}
+ .nx-ws-card::before,.nx-ws-art{display:none}
+ .nx-ws-card::after,.nx-pmd-hero::after{content:"";position:absolute;inset:auto auto 0 44%;width:170px;height:170px;background:url(dawn-focus.png) var(--pos)/300% 200% no-repeat;opacity:1;border:0;border-radius:0;transform:none;z-index:2}
+ .nx-ws-stat{background:#fffdf6c9;border:1px solid white;padding:16px}
+ .nx-ws-stat span,.nx-ws-stat small,.nx-ws-baseline,.nx-ws-identity p,.nx-ws-actions button,.nx-pomo-list .plc-meta,.nx-pomo-pick .seg-item .s{font-size:12px}
+ .nx-pomo-stage{background:radial-gradient(circle at 50% 40%,white 10%,#fffdf5bd 45%,transparent 80%),linear-gradient(170deg,var(--wash),#ffeddf);border:1px solid white;box-shadow:0 8px 24px #93532310}
+ .nx-pomo-stage .ring-fg{stroke:var(--tone);filter:drop-shadow(0 5px 7px var(--wash))}
+ .nx-pomo-stage .ring-wrap{border-radius:50%;background:linear-gradient(145deg,white,#fff8ed);box-shadow:0 12px 36px #89503216,inset 0 2px 5px white}
+ .nx-pomo-stage .time{font-weight:700;color:#462c24;letter-spacing:-.045em}
+ #pomo-start{background:linear-gradient(165deg,var(--tone),color-mix(in srgb,var(--tone),#432510 15%));border-radius:28px;font-size:18px;box-shadow:0 7px 18px var(--wash)}
+ .nx-pomo-pick .seg-item.active{background:var(--wash);color:#472c24}
+ .nx-pomo-pick .seg-item .n,.nx-pomo-list .plc-t,.nx-pomo-stage .phase{font-size:15px}
+ .nx-pomo-pick .seg-item{min-height:45px}
+ .nx-pomo-list .plc-row{min-height:56px}
+ .nx-pomo-stage .code-chip{font-size:13px}
+ :scope.modal{width:min(540px,94vw);max-width:540px;padding:30px}
+ .nx-pmd-hero{min-height:130px}
+ .nx-pmd-hero::after{left:auto;right:0;width:136px;height:136px}
+ .nx-pmd-field span,.nx-pmd-field input,.nx-pmd-actions button{font-size:15px}
+ .nx-pmd-field input{min-height:46px}
+ .nx-pmd-copy p,.nx-pmd-field small{font-size:12px}
+ :scope:is(#view-state,#view-cycle) :is(button,input,b){font-size:14px}
+ :scope:is(#view-state,#view-cycle) small{font-size:12px}
+ #pomo-ring {stroke:var(--tone)!important}
+ .nx-ws-card::after,.nx-pmd-hero::after {display:block;pointer-events:none;mask-image:radial-gradient(ellipse,black 48%,transparent 72%)}
+ .nx-ws-stats{margin-left:auto}
+ @media(max-width:1320px){.nx-ws-card::after{width:118px;height:118px;left:39%}}
+ @media(max-width:1190px){.nx-ws-card::after{display:none}.nx-ws-identity{max-width:none}.nx-ws-stat{padding:10px}}
+ @media(max-width:560px){:scope.modal{padding:16px}.nx-pmd-hero::after{display:none}.nx-pmd-hero{min-height:90px}}
+}

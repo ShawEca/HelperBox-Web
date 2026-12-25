@@ -1,0 +1,4 @@
+Apache ECharts
+https://echarts.apache.org/
+License: Apache-2.0
+https://github.com/apache/echarts/blob/master/LICENSE
