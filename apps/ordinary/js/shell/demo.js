@@ -955,7 +955,7 @@
     App.Store.setSettings({
       dataMode: 'day', activeMode: 'day', dayCutoverHour: 0,
       normalBaseline: true, syntheticDemo: true,
-      syntheticTarget: 'normal-baseline', syntheticSeedVersion: 1
+      syntheticTarget: 'normal-baseline', syntheticSeedVersion: 2
     });
 
     var durations = [8.0, 7.8, 7.9, 7.5, 7.7, 8.0, 7.9, 7.8, 7.6, 6.3];
@@ -963,14 +963,20 @@
     var bedMinutes = [50, 10, 20, 0, 30, 40, 15, 5, 10, 10];
     for (var i = 0; i < 10; i++) {
       var daysAgo = 9 - i;
-      var wakeDay = new Date(anchor.getTime());
-      wakeDay.setDate(wakeDay.getDate() - daysAgo);
-      wakeDay.setHours(0, 0, 0, 0);
-      var bed = new Date(wakeDay.getTime());
-      if (bedHours[i] >= 18) bed.setDate(bed.getDate() - 1);
+      var nightDay = new Date(anchor.getTime());
+      nightDay.setDate(nightDay.getDate() - daysAgo);
+      nightDay.setHours(0, 0, 0, 0);
+      var nightKey = nightDay.getFullYear() + '-' + ('0' + (nightDay.getMonth() + 1)).slice(-2) +
+        '-' + ('0' + nightDay.getDate()).slice(-2);
+      var bed = new Date(nightDay.getTime());
+      /*
+       * 22:00 以后仍算 nightKey 当天；00:00–07:00 属于同一夜，
+       * 日期必须进到下一自然日。否则“12 月 24 日晚”的睡眠会被写成
+       * 12 月 24 日凌晨，普通模式看着有数，熬夜模式却查不到。
+       */
+      if (bedHours[i] < 18) bed.setDate(bed.getDate() + 1);
       bed.setHours(bedHours[i], bedMinutes[i], 0, 0);
       var wake = new Date(bed.getTime() + durations[i] * 3600000);
-      var nightKey = bed.getFullYear() + '-' + ('0' + (bed.getMonth() + 1)).slice(-2) + '-' + ('0' + bed.getDate()).slice(-2);
       add('睡眠', {
         kind: 'sample', startedAt: bed, durationS: 0,
         title: '睡眠 ' + durations[i] + 'h',
@@ -1017,6 +1023,23 @@
         global.localStorage.removeItem(NORMAL_PENDING);
       } catch (e) {
         if (global.console && global.console.error) global.console.error('Normal baseline seed failed', e);
+      }
+      return;
+    }
+    var profile = App.Accounts && App.Accounts.profile ? App.Accounts.profile() : null;
+    if (profile && profile.syntheticTarget === 'normal-baseline' && App.Store) {
+      var settings = App.Store.getSettings ? App.Store.getSettings() || {} : {};
+      var eventCount = App.Store.queryEvents ? App.Store.queryEvents({}).length : 0;
+      if (settings.syntheticSeedVersion !== 2 || eventCount < 30) {
+        try {
+          var dataKey = App.Store.storageKey ? App.Store.storageKey() : App.Accounts.storageKey();
+          global.localStorage.removeItem(dataKey);
+          global.localStorage.removeItem(dataKey + '.bak');
+          App.Store.init();
+          seedNormalBaseline();
+        } catch (e) {
+          if (global.console && global.console.error) global.console.error('Normal baseline repair failed', e);
+        }
       }
       return;
     }

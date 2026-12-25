@@ -1067,6 +1067,9 @@
       } catch (e) {
         state = null;
       }
+    } else {
+      /* 同页重置会先删当前账本键再 init；不能沿用闭包里上一份 state。 */
+      state = null;
     }
     if (!state || !state.codes || !state.events) {
       state = seed();
@@ -3185,6 +3188,7 @@
 
   App.Store = {
     init: function () { return load(); },
+    storageKey: function () { return KEY; },
     isStorageOK: function () { return storageOK; },
     on: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
 
